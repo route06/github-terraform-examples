@@ -35,14 +35,14 @@ jobs:
 
     steps:
       - name: Clone repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Get Terraform version
         id: check
         run: echo "version=$(cat .terraform-version)" >> ${GITHUB_OUTPUT}
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: ${{ steps.check.outputs.version }}
 
@@ -51,13 +51,13 @@ jobs:
           make prepare GITHUB_ACTIONS=true APP_ID=${{ variables.< Terraform Apply用に作成したGitHub AppのAPP IDの値を設定したSecret key > }} APP_INSTALLATION_ID=${{ variables.< Terraform Apply用に作成したGitHub AppのINSTALLATION IDの値を設定したSecret key > }}
 
       - name: Setup tfcmt
-        uses: shmokmt/actions-setup-tfcmt@v2
+        uses: shmokmt/actions-setup-tfcmt@04d5aa6dc61eaa69a4d00257224c9b97f4857819 # v2
         with:
           version: v4.8.0
 
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ variables.< Terraform Apply用に作成したGitHub AppのAPP IDの値を設定したSecret key > }}
           private-key: ${{ secrets.< Terraform Apply用に作成したGitHub AppのPRIVATE KEYの値を設定したSecret key > }}
